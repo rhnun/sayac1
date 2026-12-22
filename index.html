@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a1628" id="themeColorMeta">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sayaç">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>Sayaç</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a1628;
+    --surface: rgba(16, 32, 58, 0.9);
+    --surface-solid: #10203a;
+    --panel: rgba(23, 44, 77, 0.78);
+    --panel-hover: #1e3a63;
+    --border: rgba(147, 197, 253, 0.18);
+    --border-strong: rgba(147, 197, 253, 0.32);
+    --accent: #60a5fa;
+    --accent-fg: #071426;
+    --accent-dim: rgba(96, 165, 250, 0.16);
+    --accent-glow: rgba(96, 165, 250, 0.34);
+    --break: #7dd3fc;
+    --break-dim: rgba(125, 211, 252, 0.16);
+    --text: #eff6ff;
+    --text-muted: #93b4d8;
+    --text-dim: #5d7fa8;
+    --danger: #f87171;
+    --danger-dim: rgba(248, 113, 113, 0.16);
+    --warn: #fbbf24;
+    --shadow: 0 22px 56px rgba(4, 11, 24, 0.5);
+  }
+
+  [data-theme="light"] {
+    --bg: #eef4fb;
+    --surface: rgba(255, 255, 255, 0.94);
+    --surface-solid: #ffffff;
+    --panel: #e3edf8;
+    --panel-hover: #d5e4f5;
+    --border: rgba(15, 42, 82, 0.12);
+    --border-strong: rgba(15, 42, 82, 0.24);
+    --accent: #1d4ed8;
+    --accent-fg: #ffffff;
+    --accent-dim: rgba(29, 78, 216, 0.1);
+    --accent-glow: rgba(29, 78, 216, 0.22);
+    --break: #0284c7;
+    --break-dim: rgba(2, 132, 199, 0.12);
+    --text: #0f213d;
+    --text-muted: #4b6587;
+    --text-dim: #7f97b5;
+    --danger: #dc2626;
+    --danger-dim: rgba(220, 38, 38, 0.12);
+    --warn: #d97706;
+    --shadow: 0 16px 38px rgba(15, 33, 61, 0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background:
+      radial-gradient(900px circle at 12% -10%, var(--accent-dim), transparent 55%),
+      radial-gradient(800px circle at 92% 105%, var(--break-dim), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    transition: background 0.3s, color 0.3s;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .shell {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* ───── TOP BAR (PORTRAIT MOBILE-FIRST) ───── */
+  .topbar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "brand actions"
+      "modes modes";
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 12px 14px;
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow);
+  }
+
+  .brand {
+    grid-area: brand;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--accent-fg);
+    display: grid;
+    place-items: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    box-shadow: 0 6px 18px var(--accent-glow);
+    flex-shrink: 0;
+  }
+
+  .brand-text h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    line-height: 1.1;
+  }
+
+  .brand-text p {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .mode-pill {
+    grid-area: modes;
+    display: flex;
+    width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px;
+    gap: 4px;
+  }
+
+  .mode-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 9px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .mode-btn.active {
+    background: var(--accent);
+    color: var(--accent-fg);
+    box-shadow: 0 4px 14px var(--accent-glow);
+  }
+
+  .top-actions {
+    grid-area: actions;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text-muted);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    transition: all 0.2s;
+  }
+
+  .icon-btn:hover, .icon-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  .install-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 38px;
+    padding: 0 11px;
+    border-radius: 11px;
+    border: 1px solid var(--accent);
+    background: var(--accent-dim);
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .install-btn:hover {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  /* ───── VERTICAL PORTRAIT STACK ───── */
+  .bento {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 18px 16px;
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow);
+  }
+
+  /* ───── HERO STAGE ───── */
+  .hero-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-stage.is-break {
+    --accent: var(--break);
+    --accent-dim: var(--break-dim);
+    --accent-glow: rgba(45, 212, 191, 0.3);
+  }
+
+  .hero-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-dim);
+  }
+
+  .live-pill.running {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  .live-pill.running .live-dot {
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+    animation: blink 1.2s infinite;
+  }
+
+  .live-pill.done {
+    color: var(--danger);
+    border-color: var(--danger);
+    background: var(--danger-dim);
+  }
+
+  .live-pill.done .live-dot {
+    background: var(--danger);
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  .subject-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+
+  .subject-badge::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* Clock Typography (Centered Portrait) */
+  .clock-hero {
+    padding: 10px 0 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .clock-eyebrow {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .clock-digits {
+    font-family: 'Space Grotesk', 'JetBrains Mono', monospace;
+    font-size: clamp(64px, 18vw, 88px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.96;
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+    text-align: center;
+    padding: 6px 0;
+    color: var(--text);
+    transition: color 0.3s;
+  }
+
+  .clock-digits.has-hours {
+    font-size: clamp(46px, 12.5vw, 64px);
+  }
+
+  .clock-digits.warning { color: var(--warn); }
+  .clock-digits.danger { color: var(--danger); animation: pulse-danger 0.6s infinite; }
+
+  @keyframes pulse-danger {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+
+  /* Sleek Linear Progress Bar + Scale */
+  .linear-progress-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .linear-track {
+    width: 100%;
+    height: 10px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .linear-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 70%, #ffffff));
+    border-radius: 999px;
+    transition: width 0.25s linear, background 0.3s;
+  }
+
+  .linear-fill.warning { background: var(--warn); }
+  .linear-fill.danger { background: var(--danger); }
+
+  /* Pomodoro Stepper */
+  .pomo-stepper {
+    display: none;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pomo-stepper.show { display: flex; }
+
+  .pomo-step {
+    flex: 1;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    transition: all 0.25s;
+  }
+
+  .pomo-step.done {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .pomo-step.current {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+  }
+
+  /* Action Bar (Thumb-friendly portrait grid) */
+  .action-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .btn-primary {
+    grid-column: 1 / -1;
+    padding: 16px 20px;
+    border-radius: 15px;
+    border: none;
+    background: var(--accent);
+    color: var(--accent-fg);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 26px var(--accent-glow);
+    transition: transform 0.15s, filter 0.2s;
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-secondary {
+    padding: 13px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  .btn-secondary:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  /* Inline Mode Config Panel inside Hero */
+  .hero-config {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .config-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .micro-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .preset-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .preset-pill {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 8px;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .preset-pill:hover, .preset-pill.active {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+    color: var(--accent);
+  }
+
+  .inline-form {
+    display: flex;
+    gap: 8px;
+  }
+
+  .field-input {
+    flex: 1;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 13px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .field-input.mono { font-family: 'JetBrains Mono', monospace; }
+  .field-input:focus { border-color: var(--accent); }
+  .field-input::placeholder { color: var(--text-dim); }
+
+  .small-btn {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 9px 14px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .small-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  .pomo-inputs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .pomo-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+
+  .pomo-box label {
+    display: block;
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .pomo-box input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    outline: none;
+  }
+
+  /* ───── RIGHT: BENTO SIDEBAR ───── */
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .tile-compact {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Stats KPI */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .kpi-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+  }
+
+  .kpi-val {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+
+  .kpi-lbl {
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-muted);
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  .goal-track {
+    width: 100%;
+    height: 7px;
+    background: var(--panel);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .goal-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+
+  /* Subject Chips */
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .chip {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .chip:hover, .chip.active {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+    color: var(--accent);
+  }
+
+  /* Audio Controls */
+  .sound-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .sound-chip {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 8px 4px;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.18s;
+  }
+
+  .sound-chip span {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 2px;
+  }
+
+  .sound-chip:hover, .sound-chip.active {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+    color: var(--accent);
+  }
+
+  .audio-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .audio-bar input[type="range"] {
+    flex: 1;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .audio-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  .check-label input {
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  /* History Timeline */
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    max-height: 220px;
+    overflow-y: auto;
+    gap: 6px;
+  }
+
+  .history-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 10px;
+    align-items: center;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    font-size: 12px;
+  }
+
+  .history-sub {
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .history-dur {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .history-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .history-empty {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-dim);
+    padding: 18px 0;
+  }
+
+  /* Footer Shortcuts */
+  .shortcuts-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    padding-bottom: 6px;
+  }
+
+  .shortcuts-bar kbd {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 2px 6px;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+
+  /* ───── ZEN MODE ───── */
+  body.zen-mode {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  body.zen-mode .topbar,
+  body.zen-mode .sidebar,
+  body.zen-mode .hero-config,
+  body.zen-mode .shortcuts-bar {
+    display: none;
+  }
+
+  body.zen-mode .shell {
+    width: 100%;
+    max-width: 430px;
+  }
+
+  body.zen-mode .hero-stage {
+    padding: 32px 22px;
+  }
+
+  .zen-exit {
+    display: none;
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 50;
+  }
+
+  body.zen-mode .zen-exit {
+    display: inline-flex;
+  }
+
+  /* ───── ALERT MODAL ───── */
+  .alert-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 22, 40, 0.84);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .alert-overlay.show { display: flex; }
+
+  .alert-modal {
+    background: var(--surface-solid);
+    border: 1px solid var(--border-strong);
+    border-radius: 26px;
+    padding: 34px 28px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  }
+
+  .alert-emoji {
+    font-size: 46px;
+    margin-bottom: 10px;
+  }
+
+  .alert-modal h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    color: var(--danger);
+    margin-bottom: 8px;
+  }
+
+  .alert-modal p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 22px;
+  }
+
+  .alert-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .alert-btn {
+    border: none;
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .alert-btn.accent { background: var(--accent); color: var(--accent-fg); }
+  .alert-btn.ghost { background: var(--panel); color: var(--text); border: 1px solid var(--border); }
+  .alert-btn.danger { background: var(--danger); color: #fff; }
+
+  .hidden { display: none !important; }
+
+  @media (hover: none), (max-width: 540px) {
+    .brand-text p { display: none; }
+    .field-input { font-size: 16px; }
+    .shortcuts-bar { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<button class="small-btn zen-exit" id="zenExitBtn" data-i18n="exitZen">✕ Odak Modundan Çık (Esc)</button>
+
+<div class="shell">
+  <!-- Top Studio Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">S</div>
+      <div class="brand-text">
+        <h1>SAYAÇ</h1>
+        <p>Odak & Çalışma Zamanlayıcısı</p>
+      </div>
+    </div>
+
+    <nav class="mode-pill" role="tablist">
+      <button class="mode-btn active" data-mode="timer">Zamanlayıcı</button>
+      <button class="mode-btn" data-mode="pomodoro">Pomodoro</button>
+      <button class="mode-btn" data-mode="stopwatch">Kronometre</button>
+    </nav>
+
+    <div class="top-actions">
+      <button class="install-btn hidden" id="installBtn">⬇ Yükle</button>
+      <button class="icon-btn" id="notifyBtn" title="Bildirimler">🔔</button>
+      <button class="icon-btn" id="zenBtn" title="Odak Modu (F)">⛶</button>
+      <button class="icon-btn" id="themeBtn" title="Tema">☀️</button>
+    </div>
+  </header>
+
+  <!-- Main Bento Grid -->
+  <main class="bento">
+    <!-- Left: Hero Clock & Active Mode Config -->
+    <section class="tile hero-stage" id="heroStage">
+      <div class="hero-meta">
+        <div class="live-pill" id="statusBadge">
+          <span class="live-dot"></span>
+          <span id="statusText">HAZIR</span>
+        </div>
+        <div class="subject-badge hidden" id="activeSubjectPill"></div>
+      </div>
+
+      <div class="clock-hero">
+        <div class="clock-eyebrow">
+          <span id="clockLabel" data-i18n="labelRemaining">KALAN SÜRE</span>
+          <span id="progressText">00:00 / 25:00</span>
+        </div>
+        <div class="clock-digits" id="clockDisplay">25:00</div>
+
+        <div class="linear-progress-wrap">
+          <div class="linear-track">
+            <div class="linear-fill" id="linearFill"></div>
+          </div>
+          <div class="pomo-stepper" id="pomoStepper" aria-label="Pomodoro rounds">
+            <span class="pomo-step"></span>
+            <span class="pomo-step"></span>
+            <span class="pomo-step"></span>
+            <span class="pomo-step"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn-primary" id="primaryBtn">▶ Başlat</button>
+        <button class="btn-secondary" id="resetBtn">↺ Sıfırla</button>
+        <button class="btn-secondary" id="extend5Btn">+5 dk</button>
+        <button class="btn-secondary hidden" id="skipPhaseBtn" data-i18n="skipPhase">Sonraki ⏭</button>
+        <button class="btn-secondary hidden" id="finishStopwatchBtn" data-i18n="saveSession">✓ Kaydet</button>
+      </div>
+
+      <!-- Inline Timer Presets -->
+      <div class="hero-config" id="timerConfig">
+        <div class="config-head">
+          <span class="micro-label" data-i18n="labelQuick">HIZLI SÜRE SEÇİMİ</span>
+        </div>
+        <div class="preset-strip" id="presetsGrid">
+          <button class="preset-pill" data-min="10">10 dk</button>
+          <button class="preset-pill" data-min="15">15 dk</button>
+          <button class="preset-pill active" data-min="25">25 dk</button>
+          <button class="preset-pill" data-min="30">30 dk</button>
+          <button class="preset-pill" data-min="45">45 dk</button>
+          <button class="preset-pill" data-min="60">60 dk</button>
+          <button class="preset-pill" data-min="90">90 dk</button>
+          <button class="preset-pill" data-min="120">120 dk</button>
+        </div>
+        <div class="inline-form">
+          <input class="field-input mono" type="number" id="customInput" min="1" max="480" placeholder="Özel süre (dk), örn. 35">
+          <button class="small-btn" id="setCustomBtn" data-i18n="setBtn">Ayarla</button>
+        </div>
+      </div>
+
+      <!-- Inline Pomodoro Config -->
+      <div class="hero-config hidden" id="pomoConfig">
+        <div class="config-head">
+          <span class="micro-label" data-i18n="pomoSettings">POMODORO DÖNGÜSÜ</span>
+          <label class="check-label">
+            <input type="checkbox" id="autoAdvanceToggle">
+            <span data-i18n="autoAdvance">Otomatik geç</span>
+          </label>
+        </div>
+        <div class="pomo-inputs">
+          <div class="pomo-box">
+            <label for="pomoFocusInput" data-i18n="pomoFocus">ODAK (DK)</label>
+            <input type="number" id="pomoFocusInput" min="1" max="180" value="25">
+          </div>
+          <div class="pomo-box">
+            <label for="pomoShortInput" data-i18n="pomoShort">KISA MOLA</label>
+            <input type="number" id="pomoShortInput" min="1" max="60" value="5">
+          </div>
+          <div class="pomo-box">
+            <label for="pomoLongInput" data-i18n="pomoLong">UZUN MOLA</label>
+            <input type="number" id="pomoLongInput" min="1" max="90" value="15">
+          </div>
+        </div>
+        <div class="chip-group">
+          <button class="chip" data-pomo-preset="25,5,15">25 / 5 / 15</button>
+          <button class="chip" data-pomo-preset="50,10,20">50 / 10 / 20</button>
+          <button class="chip" data-pomo-preset="45,15,30">45 / 15 / 30</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Bento Sidebar -->
+    <aside class="sidebar">
+      <!-- KPI & Daily Goal -->
+      <section class="tile tile-compact">
+        <div class="config-head">
+          <span class="micro-label" data-i18n="labelToday">GÜNLÜK HEDEF</span>
+          <button class="chip" id="editGoalBtn">Hedef: 120 dk</button>
+        </div>
+        <div class="goal-track">
+          <div class="goal-fill" id="goalBarFill"></div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-val" id="statTodayMin">0 dk</div>
+            <div class="kpi-lbl" data-i18n="statToday">Bugün</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="statSessions">0</div>
+            <div class="kpi-lbl" data-i18n="statCount">Oturum</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="statStreak">0</div>
+            <div class="kpi-lbl" data-i18n="statStreak">Seri</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Subjects (Checkbox + Textbox) -->
+      <section class="tile tile-compact">
+        <div class="config-head">
+          <label class="check-label" style="font-weight:600;color:var(--text)">
+            <input type="checkbox" id="subjectToggle">
+            <span class="micro-label" style="color:inherit" data-i18n="labelSubject">DERS / KONU ETİKETİ</span>
+          </label>
+        </div>
+        <div class="inline-form hidden" id="subjectInputWrap">
+          <input class="field-input" type="text" id="subjectTextInput" maxlength="40" placeholder="Ders / konu adı yaz...">
+        </div>
+      </section>
+
+      <!-- Audio & Ambient -->
+      <section class="tile tile-compact">
+        <div class="config-head">
+          <span class="micro-label" data-i18n="labelSound">UYARI SESİ</span>
+        </div>
+        <div class="sound-row" id="soundGrid">
+          <button class="sound-chip active" data-sound="melody"><span>🎵</span><em data-i18n="sndMelody" style="font-style:normal">Melodi</em></button>
+          <button class="sound-chip" data-sound="beep"><span>📡</span><em data-i18n="sndBeep" style="font-style:normal">Bip</em></button>
+          <button class="sound-chip" data-sound="bell"><span>🔔</span><em data-i18n="sndBell" style="font-style:normal">Zil</em></button>
+          <button class="sound-chip" data-sound="chime"><span>✨</span><em data-i18n="sndChime" style="font-style:normal">Çan</em></button>
+        </div>
+
+        <div class="config-head" style="margin-top:4px">
+          <span class="micro-label" data-i18n="labelAmbient">DOĞA AMBİYANSI</span>
+          <label class="check-label">
+            <input type="checkbox" id="tickToggle" checked>
+            <span data-i18n="last10Tick">Son 10 sn tik</span>
+          </label>
+        </div>
+        <div class="sound-row" id="ambientGrid">
+          <button class="sound-chip active" data-ambient="none"><span>🔇</span><em data-i18n="ambOff" style="font-style:normal">Kapalı</em></button>
+          <button class="sound-chip" data-ambient="forest"><span>🌲</span><em data-i18n="ambForest" style="font-style:normal">Orman</em></button>
+          <button class="sound-chip" data-ambient="ocean"><span>🌊</span><em data-i18n="ambOcean" style="font-style:normal">Deniz</em></button>
+          <button class="sound-chip" data-ambient="rain"><span>🌧️</span><em data-i18n="ambRain" style="font-style:normal">Yağmur</em></button>
+        </div>
+
+        <div class="audio-bar">
+          <button class="icon-btn" id="muteBtn" title="Sessiz (M)">🔊</button>
+          <input type="range" id="volumeSlider" min="0" max="100" value="70" aria-label="Volume">
+        </div>
+      </section>
+
+      <!-- History -->
+      <section class="tile tile-compact">
+        <div class="config-head">
+          <span class="micro-label" data-i18n="labelHistory">OTURUM GEÇMİŞİ</span>
+          <div style="display:flex;gap:6px">
+            <button class="chip" id="exportCsvBtn">CSV</button>
+            <button class="chip" id="clearHistoryBtn" data-i18n="clearBtn">Temizle</button>
+          </div>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="shortcuts-bar">
+    <span><kbd>Space</kbd><span data-i18n="kbPlay">Başlat/Duraklat</span></span>
+    <span><kbd>R</kbd><span data-i18n="kbReset">Sıfırla</span></span>
+    <span><kbd>F</kbd><span data-i18n="kbZen">Odak Modu</span></span>
+    <span><kbd>M</kbd><span data-i18n="kbMute">Sessiz</span></span>
+  </footer>
+</div>
+
+<!-- Alert Modal -->
+<div class="alert-overlay" id="alertOverlay" role="dialog" aria-modal="true">
+  <div class="alert-modal">
+    <div class="alert-emoji">🔔</div>
+    <h2 id="alertTitle">SÜRE DOLDU!</h2>
+    <p id="alertBody"></p>
+    <div class="alert-stack">
+      <button class="alert-btn accent" id="alertBreakBtn">☕ 5 dk Mola Başlat</button>
+      <button class="alert-btn ghost" id="alertExtendBtn">+5 dk Uzat</button>
+      <button class="alert-btn danger" id="alertDismissBtn">Tamam</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'sayac_app_state';
+
+  const TXT = {
+    appTitle: 'Sayaç',
+    labelRemaining: 'KALAN SÜRE',
+    labelElapsed: 'GEÇEN SÜRE',
+    labelBreak: 'MOLA SÜRESİ',
+    statusReady: 'HAZIR',
+    statusRunning: 'ÇALIŞIYOR',
+    statusBreak: 'MOLA',
+    statusPaused: 'DURAKLATILDI',
+    statusDone: 'TAMAMLANDI',
+    minUnit: 'dk',
+    defaultSessionName: 'Çalışma Oturumu',
+    startBtn: '▶ Başlat',
+    pauseBtn: '⏸ Duraklat',
+    resumeBtn: '▶ Devam Et',
+    resetBtn: '↺ Sıfırla',
+    goalPrefix: 'Hedef',
+    goalPrompt: 'Günlük çalışma hedefi (dakika):',
+    clearConfirm: 'Tüm oturum geçmişi silinsin mi?',
+    historyEmpty: 'Henüz tamamlanan oturum yok.',
+    alertTitle: 'SÜRE DOLDU!',
+    alertBreakTitle: 'MOLA BİTTİ!',
+    alertBody: 'Çalışma oturumunu tamamladın. Kısa bir mola ver, harika gidiyorsun!',
+    alertBreakBody: 'Mola sona erdi. Yeni odak turuna hazır mısın?',
+    alertStartBreak: '☕ 5 dk Mola Başlat',
+    alertNextFocus: '▶ Sonraki Odak Turunu Başlat',
+    alertExtend: '+5 dk Uzat',
+    dismissBtn: 'Tamam',
+    iosInstallHint: 'iPhone / iPad\'de uygulama olarak eklemek için Safari\'de Paylaş (⬆️) → "Ana Ekrana Ekle" seçeneğine dokun.',
+    notifyDenied: 'Tarayıcı bildirim izni reddedildi.'
+  };
+
+  const defaultPersisted = {
+    theme: 'dark',
+    mode: 'timer',
+    timerMinutes: 25,
+    pomo: { focus: 25, short: 5, long: 15, autoAdvance: false },
+    sound: 'melody',
+    volume: 70,
+    muted: false,
+    tickEnabled: true,
+    ambient: 'none',
+    dailyGoalMin: 120,
+    subjectEnabled: false,
+    subjectText: '',
+    sessions: []
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(defaultPersisted);
+      const parsed = JSON.parse(raw);
+      return {
+        ...structuredClone(defaultPersisted),
+        ...parsed,
+        pomo: { ...defaultPersisted.pomo, ...(parsed.pomo || {}) }
+      };
+    } catch {
+      return structuredClone(defaultPersisted);
+    }
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  }
+
+  const state = loadState();
+  const $ = id => document.getElementById(id);
+
+  // Runtime
+  let status = 'ready';
+  let totalMs = state.timerMinutes * 60 * 1000;
+  let remainingMs = totalMs;
+  let elapsedMs = 0;
+  let targetTimestamp = 0;
+  let startTimestamp = 0;
+  let tickTimer = null;
+  let lastTickSecond = -1;
+  let pomoPhase = 'focus';
+  let pomoRound = 0;
+  let wakeLock = null;
+  let audioCtx = null;
+  let alarmInterval = null;
+  const AMBIENT_FILES = {
+    forest: './audio/forest.mp3',
+    ocean: './audio/ocean.mp3',
+    rain: './audio/rain.mp3'
+  };
+  let ambientAudio = null;
+  let ambientFadeTimer = null;
+  let currentAmbientKey = 'none';
+
+  // Audio
+  function getAudioCtx() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+
+  function effectiveVol(mult = 1) {
+    if (state.muted) return 0;
+    return Math.max(0, Math.min(1, (state.volume / 100) * mult));
+  }
+
+  function playTone(freq, duration, type = 'sine', volMult = 0.5) {
+    const vol = effectiveVol(volMult);
+    if (vol <= 0.001) return;
+    try {
+      const ctx = getAudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      gain.gain.setValueAtTime(vol, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + duration);
+      osc.start(ctx.currentTime);
+      osc.stop(ctx.currentTime + duration);
+    } catch {}
+  }
+
+  const SOUNDS = {
+    melody: { interval: 1900, fn: () => [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => playTone(f, 0.22, 'triangle', 0.55), i * 130)) },
+    beep:   { interval: 1400, fn: () => [0, 220, 440].forEach(d => setTimeout(() => playTone(1320, 0.1, 'square', 0.35), d)) },
+    bell:   { interval: 2200, fn: () => [[660, 0.5], [1320, 0.2], [1980, 0.1], [2640, 0.05]].forEach(([f, v]) => playTone(f, 1.35, 'sine', v)) },
+    chime:  { interval: 2000, fn: () => [523, 587, 659, 784, 880].forEach((f, i) => setTimeout(() => playTone(f, 0.75, 'sine', 0.32), i * 150)) }
+  };
+
+  function startAlarm() {
+    stopAlarm();
+    const s = SOUNDS[state.sound] || SOUNDS.melody;
+    s.fn();
+    alarmInterval = setInterval(s.fn, s.interval);
+  }
+
+  function stopAlarm() {
+    if (alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; }
+  }
+
+  function stopAmbient() {
+    clearInterval(ambientFadeTimer);
+    ambientFadeTimer = null;
+    if (ambientAudio) {
+      try { ambientAudio.pause(); ambientAudio.currentTime = 0; } catch {}
+    }
+    currentAmbientKey = 'none';
+  }
+
+  function fadeAmbientTo(targetVol, onDone) {
+    clearInterval(ambientFadeTimer);
+    if (!ambientAudio) { if (onDone) onDone(); return; }
+    const startVol = ambientAudio.volume;
+    const steps = 12;
+    let step = 0;
+    ambientFadeTimer = setInterval(() => {
+      step++;
+      const next = startVol + ((targetVol - startVol) * step) / steps;
+      ambientAudio.volume = Math.max(0, Math.min(1, next));
+      if (step >= steps) {
+        clearInterval(ambientFadeTimer);
+        ambientFadeTimer = null;
+        if (onDone) onDone();
+      }
+    }, 35);
+  }
+
+  function syncAmbient(userTriggered = false) {
+    const key = state.ambient;
+    const targetVol = effectiveVol(0.65);
+
+    if (!AMBIENT_FILES[key] || state.muted || targetVol <= 0.001) {
+      if (ambientAudio && !ambientAudio.paused) {
+        fadeAmbientTo(0, () => { try { ambientAudio.pause(); } catch {} });
+      }
+      return;
+    }
+
+    if (ambientAudio && currentAmbientKey === key) {
+      if (ambientAudio.paused && (userTriggered || status === 'running')) {
+        ambientAudio.volume = 0;
+        ambientAudio.play().then(() => fadeAmbientTo(targetVol)).catch(() => {});
+      } else if (!ambientAudio.paused) {
+        ambientAudio.volume = targetVol;
+      }
+      return;
+    }
+
+    // Switch track
+    if (ambientAudio) {
+      try { ambientAudio.pause(); } catch {}
+    }
+    if (!userTriggered && status !== 'running') return;
+
+    ambientAudio = new Audio(AMBIENT_FILES[key]);
+    ambientAudio.loop = true;
+    ambientAudio.preload = 'auto';
+    ambientAudio.volume = 0;
+    currentAmbientKey = key;
+    ambientAudio.play().then(() => fadeAmbientTo(targetVol)).catch(() => {});
+  }
+
+  async function requestWakeLock() {
+    if (!('wakeLock' in navigator)) return;
+    try { wakeLock = await navigator.wakeLock.request('screen'); } catch {}
+  }
+
+  function releaseWakeLock() {
+    if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && status === 'running') {
+      requestWakeLock();
+      tick();
+    }
+  });
+
+  function sendNotification(title, body) {
+    if ('Notification' in window && Notification.permission === 'granted') {
+      try { new Notification(title, { body }); } catch {}
+    }
+  }
+
+  function todayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function formatMs(ms, floor = false) {
+    const totalSec = Math.max(0, floor ? Math.floor(ms / 1000) : Math.ceil(ms / 1000));
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    if (h > 0) return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  // Timer Engine
+  function loadModeDefaults() {
+    clearInterval(tickTimer); tickTimer = null;
+    stopAlarm(); stopAmbient(); releaseWakeLock();
+    status = 'ready'; lastTickSecond = -1;
+
+    if (state.mode === 'timer') {
+      totalMs = state.timerMinutes * 60 * 1000;
+      remainingMs = totalMs;
+    } else if (state.mode === 'pomodoro') {
+      const mins = pomoPhase === 'focus' ? state.pomo.focus : (pomoPhase === 'short' ? state.pomo.short : state.pomo.long);
+      totalMs = mins * 60 * 1000;
+      remainingMs = totalMs;
+    } else {
+      totalMs = 0; elapsedMs = 0;
+    }
+    renderClock(); renderControls(); renderPomoStepper();
+  }
+
+  function startOrPause() {
+    getAudioCtx();
+    if (status === 'running') pause(); else start();
+  }
+
+  function start() {
+    if (state.mode !== 'stopwatch' && remainingMs <= 0) remainingMs = totalMs;
+    status = 'running'; lastTickSecond = -1;
+    if (state.mode === 'stopwatch') startTimestamp = Date.now() - elapsedMs;
+    else targetTimestamp = Date.now() + remainingMs;
+    requestWakeLock(); syncAmbient();
+    clearInterval(tickTimer);
+    tickTimer = setInterval(tick, 200);
+    tick(); renderControls();
+  }
+
+  function pause() {
+    if (status !== 'running') return;
+    if (state.mode === 'stopwatch') elapsedMs = Date.now() - startTimestamp;
+    else remainingMs = Math.max(0, targetTimestamp - Date.now());
+    status = 'paused';
+    clearInterval(tickTimer); tickTimer = null;
+    stopAmbient(); releaseWakeLock();
+    renderClock(); renderControls();
+  }
+
+  function reset() {
+    clearInterval(tickTimer); tickTimer = null;
+    stopAlarm(); stopAmbient(); releaseWakeLock();
+    $('alertOverlay').classList.remove('show');
+    status = 'ready'; lastTickSecond = -1;
+    if (state.mode === 'stopwatch') elapsedMs = 0;
+    else remainingMs = totalMs;
+    renderClock(); renderControls();
+  }
+
+  function tick() {
+    if (status !== 'running') return;
+    if (state.mode === 'stopwatch') {
+      elapsedMs = Date.now() - startTimestamp;
+      renderClock();
+      return;
+    }
+    remainingMs = Math.max(0, targetTimestamp - Date.now());
+    const secLeft = Math.ceil(remainingMs / 1000);
+    if (remainingMs <= 0) { finishCountdown(); return; }
+    if (state.tickEnabled && secLeft <= 10 && secLeft !== lastTickSecond) {
+      lastTickSecond = secLeft;
+      playTone(1200, 0.05, 'sine', 0.16);
+    }
+    renderClock();
+  }
+
+  function finishCountdown() {
+    clearInterval(tickTimer); tickTimer = null;
+    stopAmbient(); releaseWakeLock();
+    remainingMs = 0; status = 'done';
+
+    const t = TXT;
+    const isBreak = state.mode === 'pomodoro' && pomoPhase !== 'focus';
+    if (!isBreak) logSession(Math.max(1, Math.round(totalMs / 60000)), state.mode);
+
+    if (state.mode === 'pomodoro') {
+      if (pomoPhase === 'focus') {
+        pomoRound = (pomoRound + 1) % 4;
+        pomoPhase = pomoRound === 0 ? 'long' : 'short';
+      } else {
+        pomoPhase = 'focus';
+      }
+      renderPomoStepper();
+    }
+
+    const activeSub = getActiveSubject();
+    renderClock(); renderControls();
+    sendNotification(
+      isBreak ? t.alertBreakTitle : t.alertTitle,
+      isBreak ? t.alertBreakBody : (activeSub ? `${activeSub} — ${t.alertBody}` : t.alertBody)
+    );
+
+    if (state.mode === 'pomodoro' && state.pomo.autoAdvance) {
+      (SOUNDS[state.sound] || SOUNDS.melody).fn();
+      setTimeout(() => { loadModeDefaults(); start(); }, 1500);
+      return;
+    }
+
+    $('alertTitle').textContent = isBreak ? t.alertBreakTitle : t.alertTitle;
+    $('alertBody').textContent = isBreak ? t.alertBreakBody : t.alertBody;
+    $('alertBreakBtn').textContent = (state.mode === 'pomodoro' && pomoPhase === 'focus') ? t.alertNextFocus : t.alertStartBreak;
+    $('alertExtendBtn').classList.toggle('hidden', isBreak);
+    $('alertOverlay').classList.add('show');
+    startAlarm();
+  }
+
+  function getActiveSubject() {
+    if (!state.subjectEnabled) return '';
+    return (state.subjectText || '').trim();
+  }
+
+  function logSession(durMin, mode) {
+    const now = new Date();
+    const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    const subject = getActiveSubject() || TXT.defaultSessionName;
+    state.sessions.push({ id: Date.now(), date: todayKey(), time: timeStr, durMin, subject, mode });
+    saveState(); renderStatsAndHistory();
+  }
+
+  // Rendering
+  function renderClock() {
+    const t = TXT;
+    const disp = $('clockDisplay');
+    const fill = $('linearFill');
+    const badge = $('statusBadge');
+    const isBreak = state.mode === 'pomodoro' && pomoPhase !== 'focus';
+
+    $('heroStage').classList.toggle('is-break', isBreak);
+
+    let timeStr = '00:00';
+    let ratio = 1;
+
+    if (state.mode === 'stopwatch') {
+      timeStr = formatMs(elapsedMs, true);
+      ratio = ((elapsedMs / 1000) % 60) / 60;
+      $('clockLabel').textContent = t.labelElapsed;
+      $('progressText').textContent = `${Math.floor(elapsedMs / 60000)} ${t.minUnit}`;
+    } else {
+      timeStr = formatMs(remainingMs, false);
+      ratio = totalMs > 0 ? remainingMs / totalMs : 0;
+      $('clockLabel').textContent = isBreak ? t.labelBreak : t.labelRemaining;
+      const elapsed = Math.max(0, totalMs - remainingMs);
+      $('progressText').textContent = `${formatMs(elapsed, true)} / ${formatMs(totalMs, false)}`;
+    }
+
+    disp.textContent = timeStr;
+    disp.classList.toggle('has-hours', timeStr.length > 5);
+
+    disp.classList.remove('warning', 'danger');
+    fill.classList.remove('warning', 'danger');
+    if (state.mode !== 'stopwatch' && status === 'running') {
+      if (remainingMs <= 10000) { disp.classList.add('danger'); fill.classList.add('danger'); }
+      else if (remainingMs <= 60000) { disp.classList.add('warning'); fill.classList.add('warning'); }
+    } else if (status === 'done') {
+      disp.classList.add('danger'); fill.classList.add('danger');
+    }
+
+    fill.style.width = `${Math.max(0, Math.min(100, ratio * 100))}%`;
+
+    badge.className = 'live-pill';
+    if (status === 'running') {
+      badge.classList.add('running');
+      $('statusText').textContent = isBreak ? t.statusBreak : t.statusRunning;
+    } else if (status === 'paused') {
+      $('statusText').textContent = t.statusPaused;
+    } else if (status === 'done') {
+      badge.classList.add('done');
+      $('statusText').textContent = t.statusDone;
+    } else {
+      $('statusText').textContent = t.statusReady;
+    }
+
+    document.title = (status === 'running' || status === 'paused')
+      ? `${timeStr} — ${t.appTitle}`
+      : t.appTitle;
+  }
+
+  function renderControls() {
+    const t = TXT;
+    $('primaryBtn').textContent = status === 'running' ? t.pauseBtn : (status === 'paused' ? t.resumeBtn : t.startBtn);
+    $('resetBtn').textContent = t.resetBtn;
+    $('resetBtn').disabled = status === 'ready';
+
+    const isSw = state.mode === 'stopwatch';
+    $('finishStopwatchBtn').classList.toggle('hidden', !isSw);
+    $('finishStopwatchBtn').disabled = elapsedMs < 60000;
+    $('extend5Btn').classList.toggle('hidden', isSw);
+    $('extend5Btn').textContent = `+5 ${t.minUnit}`;
+    $('skipPhaseBtn').classList.toggle('hidden', state.mode !== 'pomodoro');
+  }
+
+  function renderPomoStepper() {
+    const wrap = $('pomoStepper');
+    wrap.classList.toggle('show', state.mode === 'pomodoro');
+    wrap.querySelectorAll('.pomo-step').forEach((step, i) => {
+      step.className = 'pomo-step';
+      if (i < pomoRound) step.classList.add('done');
+      else if (i === pomoRound && pomoPhase === 'focus') step.classList.add('current');
+    });
+  }
+
+  function renderSubjects() {
+    const enabled = Boolean(state.subjectEnabled);
+    $('subjectToggle').checked = enabled;
+    $('subjectInputWrap').classList.toggle('hidden', !enabled);
+    $('subjectTextInput').value = state.subjectText || '';
+    const sub = getActiveSubject();
+    const pill = $('activeSubjectPill');
+    pill.textContent = sub;
+    pill.classList.toggle('hidden', !sub);
+  }
+
+  function computeStreak() {
+    const dates = new Set(state.sessions.map(s => s.date));
+    if (dates.size === 0) return 0;
+    let streak = 0;
+    const cursor = new Date();
+    if (!dates.has(todayKey())) cursor.setDate(cursor.getDate() - 1);
+    while (true) {
+      const k = `${cursor.getFullYear()}-${String(cursor.getMonth() + 1).padStart(2, '0')}-${String(cursor.getDate()).padStart(2, '0')}`;
+      if (dates.has(k)) { streak++; cursor.setDate(cursor.getDate() - 1); }
+      else break;
+    }
+    return streak;
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  }
+
+  function renderStatsAndHistory() {
+    const t = TXT;
+    const today = todayKey();
+    const todaySessions = state.sessions.filter(s => s.date === today);
+    const todayMin = todaySessions.reduce((a, s) => a + s.durMin, 0);
+
+    $('statTodayMin').textContent = `${todayMin} ${t.minUnit}`;
+    $('statSessions').textContent = `${todaySessions.length}`;
+    $('statStreak').textContent = `${computeStreak()}`;
+    $('editGoalBtn').textContent = `${t.goalPrefix}: ${state.dailyGoalMin} ${t.minUnit}`;
+    $('goalBarFill').style.width = `${Math.min(100, Math.round((todayMin / Math.max(1, state.dailyGoalMin)) * 100))}%`;
+
+    const list = $('historyList');
+    if (state.sessions.length === 0) {
+      list.innerHTML = `<div class="history-empty">${t.historyEmpty}</div>`;
+      return;
+    }
+    list.innerHTML = state.sessions.slice().reverse().slice(0, 30).map(s => `
+      <div class="history-row">
+        <span class="history-sub">${escapeHtml(s.subject)}</span>
+        <span class="history-dur">${s.durMin} ${t.minUnit}</span>
+        <span class="history-time">${s.date === today ? s.time : `${s.date.slice(5)} ${s.time}`}</span>
+      </div>
+    `).join('');
+  }
+
+  function applyModeUI() {
+    document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
+    $('timerConfig').classList.toggle('hidden', state.mode !== 'timer');
+    $('pomoConfig').classList.toggle('hidden', state.mode !== 'pomodoro');
+    loadModeDefaults();
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    $('themeBtn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+    const meta = $('themeColorMeta');
+    if (meta) meta.setAttribute('content', state.theme === 'dark' ? '#0a1628' : '#eef4fb');
+  }
+
+  function applyAudioUI() {
+    document.querySelectorAll('[data-sound]').forEach(b => b.classList.toggle('active', b.dataset.sound === state.sound));
+    if (!AMBIENT_FILES[state.ambient] && state.ambient !== 'none') state.ambient = 'none';
+    document.querySelectorAll('[data-ambient]').forEach(b => b.classList.toggle('active', b.dataset.ambient === state.ambient));
+    $('volumeSlider').value = state.volume;
+    $('muteBtn').textContent = state.muted ? '🔇' : '🔊';
+    $('muteBtn').classList.toggle('active', state.muted);
+    $('tickToggle').checked = state.tickEnabled;
+  }
+
+  // Events
+  $('primaryBtn').addEventListener('click', startOrPause);
+  $('resetBtn').addEventListener('click', reset);
+  $('finishStopwatchBtn').addEventListener('click', () => { logSession(Math.max(1, Math.round(elapsedMs / 60000)), 'stopwatch'); reset(); });
+  $('extend5Btn').addEventListener('click', () => {
+    const addMs = 5 * 60 * 1000;
+    totalMs += addMs; remainingMs += addMs;
+    if (status === 'running') targetTimestamp += addMs;
+    renderClock();
+  });
+  $('skipPhaseBtn').addEventListener('click', () => {
+    if (state.mode !== 'pomodoro') return;
+    if (pomoPhase === 'focus') { pomoRound = (pomoRound + 1) % 4; pomoPhase = pomoRound === 0 ? 'long' : 'short'; }
+    else pomoPhase = 'focus';
+    loadModeDefaults();
+  });
+
+  document.querySelectorAll('[data-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (state.mode === btn.dataset.mode) return;
+      state.mode = btn.dataset.mode; pomoPhase = 'focus'; saveState(); applyModeUI();
+    });
+  });
+
+  $('themeBtn').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); applyTheme(); });
+
+  function toggleZen(force) {
+    const on = typeof force === 'boolean' ? force : !document.body.classList.contains('zen-mode');
+    document.body.classList.toggle('zen-mode', on);
+    $('zenBtn').classList.toggle('active', on);
+  }
+  $('zenBtn').addEventListener('click', () => toggleZen());
+  $('zenExitBtn').addEventListener('click', () => toggleZen(false));
+
+  $('notifyBtn').addEventListener('click', async () => {
+    if (!('Notification' in window)) return;
+    const perm = await Notification.requestPermission();
+    $('notifyBtn').classList.toggle('active', perm === 'granted');
+    if (perm === 'denied') alert(TXT.notifyDenied);
+  });
+  if ('Notification' in window && Notification.permission === 'granted') $('notifyBtn').classList.add('active');
+
+  $('presetsGrid').addEventListener('click', e => {
+    const btn = e.target.closest('.preset-pill');
+    if (!btn || status === 'running') return;
+    state.timerMinutes = parseInt(btn.dataset.min, 10);
+    saveState();
+    document.querySelectorAll('.preset-pill').forEach(b => b.classList.toggle('active', b === btn));
+    $('customInput').value = '';
+    loadModeDefaults();
+  });
+
+  function applyCustomMinutes() {
+    if (status === 'running') return;
+    const val = parseInt($('customInput').value, 10);
+    if (!val || val < 1 || val > 480) return;
+    state.timerMinutes = val; saveState();
+    document.querySelectorAll('.preset-pill').forEach(b => b.classList.remove('active'));
+    loadModeDefaults();
+  }
+  $('setCustomBtn').addEventListener('click', applyCustomMinutes);
+  $('customInput').addEventListener('keydown', e => { if (e.key === 'Enter') applyCustomMinutes(); });
+
+  function syncPomoInputs() {
+    $('pomoFocusInput').value = state.pomo.focus;
+    $('pomoShortInput').value = state.pomo.short;
+    $('pomoLongInput').value = state.pomo.long;
+    $('autoAdvanceToggle').checked = state.pomo.autoAdvance;
+  }
+  ['pomoFocusInput', 'pomoShortInput', 'pomoLongInput'].forEach(id => {
+    $(id).addEventListener('change', () => {
+      state.pomo.focus = Math.max(1, Math.min(180, parseInt($('pomoFocusInput').value, 10) || 25));
+      state.pomo.short = Math.max(1, Math.min(60, parseInt($('pomoShortInput').value, 10) || 5));
+      state.pomo.long = Math.max(1, Math.min(90, parseInt($('pomoLongInput').value, 10) || 15));
+      saveState();
+      if (status !== 'running') loadModeDefaults();
+    });
+  });
+  $('autoAdvanceToggle').addEventListener('change', e => { state.pomo.autoAdvance = e.target.checked; saveState(); });
+  document.querySelectorAll('[data-pomo-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [f, s, l] = btn.dataset.pomoPreset.split(',').map(Number);
+      state.pomo.focus = f; state.pomo.short = s; state.pomo.long = l;
+      saveState(); syncPomoInputs();
+      if (status !== 'running') loadModeDefaults();
+    });
+  });
+
+  $('subjectToggle').addEventListener('change', e => {
+    state.subjectEnabled = e.target.checked;
+    saveState();
+    renderSubjects();
+    if (state.subjectEnabled) $('subjectTextInput').focus();
+  });
+  $('subjectTextInput').addEventListener('input', e => {
+    state.subjectText = e.target.value;
+    saveState();
+    const sub = getActiveSubject();
+    $('activeSubjectPill').textContent = sub;
+    $('activeSubjectPill').classList.toggle('hidden', !sub);
+  });
+
+  $('soundGrid').addEventListener('click', e => {
+    const btn = e.target.closest('.sound-chip');
+    if (!btn) return;
+    state.sound = btn.dataset.sound; saveState(); applyAudioUI();
+    (SOUNDS[state.sound] || SOUNDS.melody).fn();
+  });
+
+  $('volumeSlider').addEventListener('input', e => {
+    state.volume = Number(e.target.value);
+    if (state.volume > 0 && state.muted) state.muted = false;
+    saveState(); applyAudioUI();
+    if (ambientAudio && !ambientAudio.paused) ambientAudio.volume = effectiveVol(0.65);
+  });
+
+  $('muteBtn').addEventListener('click', () => { state.muted = !state.muted; saveState(); applyAudioUI(); syncAmbient(true); });
+  $('tickToggle').addEventListener('change', e => { state.tickEnabled = e.target.checked; saveState(); });
+  $('ambientGrid').addEventListener('click', e => {
+    const btn = e.target.closest('[data-ambient]');
+    if (!btn) return;
+    state.ambient = btn.dataset.ambient;
+    saveState(); applyAudioUI(); syncAmbient(true);
+  });
+
+  // ───── PWA INSTALL & SERVICE WORKER ─────
+  let deferredInstallPrompt = null;
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+  if (isIOS && !isStandalone) {
+    $('installBtn').classList.remove('hidden');
+  }
+
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    $('installBtn').classList.remove('hidden');
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    $('installBtn').classList.add('hidden');
+  });
+
+  $('installBtn').addEventListener('click', async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === 'accepted') $('installBtn').classList.add('hidden');
+      deferredInstallPrompt = null;
+    } else if (isIOS) {
+      alert(TXT.iosInstallHint);
+    }
+  });
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  $('editGoalBtn').addEventListener('click', () => {
+    const val = parseInt(prompt(TXT.goalPrompt, String(state.dailyGoalMin)), 10);
+    if (val && val >= 10 && val <= 1440) { state.dailyGoalMin = val; saveState(); renderStatsAndHistory(); }
+  });
+
+  $('clearHistoryBtn').addEventListener('click', () => {
+    if (state.sessions.length && confirm(TXT.clearConfirm)) { state.sessions = []; saveState(); renderStatsAndHistory(); }
+  });
+
+  $('exportCsvBtn').addEventListener('click', () => {
+    if (!state.sessions.length) return;
+    const rows = [['Tarih', 'Saat', 'Konu', 'SureDk', 'Mod']];
+    state.sessions.forEach(s => rows.push([s.date, s.time, `"${String(s.subject).replace(/"/g, '""')}"`, s.durMin, s.mode]));
+    const blob = new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = `sayac-${todayKey()}.csv`; a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  $('alertDismissBtn').addEventListener('click', () => { stopAlarm(); $('alertOverlay').classList.remove('show'); loadModeDefaults(); });
+  $('alertExtendBtn').addEventListener('click', () => { stopAlarm(); $('alertOverlay').classList.remove('show'); totalMs = 300000; remainingMs = 300000; start(); });
+  $('alertBreakBtn').addEventListener('click', () => {
+    stopAlarm(); $('alertOverlay').classList.remove('show');
+    if (state.mode === 'pomodoro') { loadModeDefaults(); start(); }
+    else { totalMs = 300000; remainingMs = 300000; start(); }
+  });
+
+  document.addEventListener('keydown', e => {
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.code === 'Space') { e.preventDefault(); $('alertOverlay').classList.contains('show') ? $('alertDismissBtn').click() : startOrPause(); }
+    else if (e.key === 'r' || e.key === 'R') reset();
+    else if (e.key === 'f' || e.key === 'F') toggleZen();
+    else if (e.key === 'm' || e.key === 'M') $('muteBtn').click();
+    else if (e.key === 'Escape') {
+      if ($('alertOverlay').classList.contains('show')) $('alertDismissBtn').click();
+      else if (document.body.classList.contains('zen-mode')) toggleZen(false);
+    }
+  });
+
+  // Init
+  document.querySelectorAll('.preset-pill').forEach(b => b.classList.toggle('active', Number(b.dataset.min) === state.timerMinutes));
+  syncPomoInputs(); applyTheme(); applyAudioUI(); renderSubjects(); applyModeUI(); renderStatsAndHistory();
+})();
+</script>
+</body>
+</html>
